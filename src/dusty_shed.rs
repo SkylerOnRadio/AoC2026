@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::fs::File;
 use std::io::{self, BufRead, BufReader};
 
-fn get_three_most_appearing_numbers(path: &str) -> io::Result<Vec<i32>> {
+fn get_number_to_count_map_from(path: &str) -> io::Result<HashMap<i32, usize>> {
     let file = File::open(path)?;
     let reader = BufReader::new(file);
 
@@ -19,6 +19,10 @@ fn get_three_most_appearing_numbers(path: &str) -> io::Result<Vec<i32>> {
         *entry += 1;
     }
 
+    Ok(counts)
+}
+
+pub fn get_top_three_occuring_numbers(mut counts: HashMap<i32, usize>) -> io::Result<Vec<i32>> {
     let mut top_three: Vec<i32> = Vec::new();
 
     for _i in [1, 2, 3] {
@@ -45,10 +49,12 @@ fn get_three_most_appearing_numbers(path: &str) -> io::Result<Vec<i32>> {
 
 pub fn execute() -> io::Result<()> {
     let path: &str = "files/dustyShed_firstPuzzle.txt";
-    let nums = get_three_most_appearing_numbers(path)?;
+    let counts = get_number_to_count_map_from(path)?;
 
     print!("The top three numbers are: ");
     let mut product = 1;
+    let nums = get_top_three_occuring_numbers(counts.clone())?;
+
     for x in nums {
         product *= x;
         print!("{x}, ");
@@ -57,7 +63,3 @@ pub fn execute() -> io::Result<()> {
     println!("\n The product of the three numbers are {product}.");
     Ok(())
 }
-
-// go through each line, get the number and figure out how many times it appeared
-// hash map - easy way
-// array - stupid way
