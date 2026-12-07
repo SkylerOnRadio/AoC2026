@@ -1,0 +1,5 @@
+The cold breeze of the snow laid feild brushes past you. You stand infront of the towering factory working at full swing making presents. Sounds of hammers, drills and people barking out instructions fill the silence of the North Pole. You make your way forward the figures working around becoming clear, you've met them before, the elves that work all December round.
+
+This year however you don't see any of the planes that usually fly all over the Pole, readying to be flown to deliver the gifts of Chirstmas. An Elf notices you from afar and screams out to you, "You took so long, we need help again!!" The elve comes closer, not any different from the last time you met her. She greets you with a warm smile and gets back to talking, "We have some trouble we are facing, again. Don't make that face, we can't help if something goes wrong. You'll have to help us again. Come quick." As swiftly as she came about to greet you she scurries off moving down a rarely trodden path. You hasten your step trying to catch up with her.
+
+[Continue...](https://www.adventofcode.com/2026/day/1) 
