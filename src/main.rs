@@ -1,4 +1,5 @@
 mod dusty_shed;
+mod foggy_forest;
 mod fulminating_farmland;
 use std::io;
 
@@ -9,6 +10,10 @@ fn main() -> io::Result<()> {
 
     println!("Day 2 ---------- Fulminating Farmland");
     fulminating_farmland::execute()?;
+    println!();
+
+    println!("Day 3 ---------- Foggy Forest");
+    foggy_forest::execute()?;
     println!();
 
     Ok(())
