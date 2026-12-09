@@ -17,9 +17,7 @@ fn get_tree_growth_pattern(path: &str) -> io::Result<Vec<String>> {
     Ok(input)
 }
 
-pub fn execute() -> io::Result<()> {
-    let path = "files/foggyForest.txt";
-    let tree_pattern = get_tree_growth_pattern(path)?;
+fn get_grid_aligned_squares(tree_pattern: Vec<String>) -> i32 {
     let mut squares = 0;
 
     for (index, row) in tree_pattern.iter().enumerate() {
@@ -41,7 +39,14 @@ pub fn execute() -> io::Result<()> {
             }
         }
     }
+    squares
+}
 
+pub fn execute() -> io::Result<()> {
+    let path = "files/foggyForest.txt";
+    let tree_pattern = get_tree_growth_pattern(path)?;
+
+    let squares = get_grid_aligned_squares(tree_pattern);
     println!("The tree pattern contains {squares} squares.");
 
     Ok(())
