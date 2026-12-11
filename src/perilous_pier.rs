@@ -49,15 +49,24 @@ pub fn execute() -> io::Result<()> {
     let path = "files/perilousPier.txt";
     let file = File::open(path)?;
     let reader = BufReader::new(file);
+    let mut codes: Vec<String> = Vec::new();
 
     let mut instructions = 0;
 
     for line in reader.lines() {
         let line = line?;
         instructions += get_min_instruction(&line);
+        codes.push(line);
     }
 
     println!("The minimum number of instructions needed to print all the codes is {instructions}.");
+
+    let full_code = codes.concat();
+
+    let actual_min = get_min_instruction(&full_code);
+    println!(
+        "The actual minimum number of the instructions when we remove all the new lines is {actual_min}."
+    );
 
     Ok(())
 }
