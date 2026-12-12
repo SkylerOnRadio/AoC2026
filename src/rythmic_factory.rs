@@ -84,6 +84,7 @@ fn apply_step(value: i32, token: &str) -> Result<i32, String> {
     match token {
         "oct" => Ok(octal(value)),
         "bksp" => Ok(backspace(value)),
+        "null" => Ok(value),
         _ if token.contains("*") => multiply(value, token),
         _ if token.contains("/") => divide(value, token),
         _ if token.contains("->") => change_digits(token, value),
@@ -113,7 +114,7 @@ pub fn execute() -> io::Result<()> {
         *input = next;
     }
 
-    println!("{:?}", buttons);
+    buttons.push("null");
 
     let mut values: HashSet<i32> = HashSet::new();
 
