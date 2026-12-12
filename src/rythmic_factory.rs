@@ -1,5 +1,5 @@
 use std::{
-    collections::HashSet,
+    collections::{HashSet, VecDeque},
     fs,
     io::{self},
 };
@@ -16,8 +16,11 @@ fn append(input: &str, value: i32) -> Result<i32, String> {
         let mut val = value.to_string();
         val.push_str(input.trim());
 
-        val.parse::<i32>()
-            .map_err(|e| format!("Expected to convert integer, found '{val}' in append. {e}"))
+        let res = val
+            .parse::<i32>()
+            .map_err(|e| format!("Expected to convert integer, found '{val}' in append. {e}"))?;
+
+        if res > 9999 { Ok(value) } else { Ok(res) }
     }
 }
 
@@ -27,10 +30,12 @@ fn backspace(value: i32) -> i32 {
 
 fn octal(value: i32) -> i32 {
     let oct_val = format!("{value:o}");
-    oct_val.parse::<i32>().unwrap_or_else(|e| {
+    let res = oct_val.parse::<i32>().unwrap_or_else(|e| {
         eprintln!("Failed to parse octal string '{oct_val}': {e}");
         0
-    })
+    });
+
+    if res > 9999 { value } else { res }
 }
 
 fn change_digits(input: &str, value: i32) -> Result<i32, String> {
@@ -56,7 +61,9 @@ fn multiply(value: i32, input: &str) -> Result<i32, String> {
         .parse::<i32>()
         .map_err(|e| format!("Expected integer, found '{x}' in multiply. {e}"))?;
 
-    Ok(value * y)
+    let res = value * y;
+
+    if res > 9999 { Ok(value) } else { Ok(res) }
 }
 
 fn divide(value: i32, input: &str) -> Result<i32, String> {
@@ -68,7 +75,8 @@ fn divide(value: i32, input: &str) -> Result<i32, String> {
         .parse::<i32>()
         .map_err(|e| format!("Expected integer, found '{x}' in multiply. {e}"))?;
 
-    Ok(value / y)
+    let res = value / y;
+    if res > 9999 { Ok(value) } else { Ok(res) }
 }
 
 fn remove_brackets(input: &str) -> Result<&str, String> {
@@ -103,6 +111,31 @@ fn get_value(inputs: Vec<&str>) -> io::Result<i32> {
     Ok(value)
 }
 
+fn sum_all_possible_values(inputs: Vec<&str>) -> io::Result<i32> {
+    let mut queue: VecDeque<i32> = VecDeque::new();
+    let mut seen: HashSet<i32> = HashSet::new();
+
+    queue.push_back(0);
+    seen.insert(0);
+
+    while let Some(front) = queue.pop_front() {
+        for &input in &inputs {
+            let val = apply_step(front, input)
+                .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+
+            if seen.contains(&val) {
+                continue;
+            } else {
+                queue.push_back(val);
+                seen.insert(val);
+            }
+        }
+    }
+
+    let sum = seen.iter().sum();
+    Ok(sum)
+}
+
 pub fn execute() -> io::Result<()> {
     let path = "files/rythmicFactory.txt";
     let file = fs::read_to_string(path)?;
@@ -134,6 +167,11 @@ pub fn execute() -> io::Result<()> {
     }
 
     println!("The sum of all possible distinct values is {sum}.");
+
+    let ans = sum_all_possible_values(buttons)?;
+    println!(
+        "If we could any number of buttons then the lenght of the sum of all distince values is {ans}."
+    );
 
     Ok(())
 }
